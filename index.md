@@ -68,3 +68,99 @@ Below are our initial hand-drawn mockups for the UH Mānoa Lost & Found applicat
 Our first milestone focuses on developing the landing page, creating mockups for the main application pages, and deploying the initial version of the application.
 
 Additional screenshots, deployment links, and project board information will be added as development continues.
+
+## Developer Guide
+
+This section explains how to download, install, run, and modify UH Manoa Lost & Found.
+
+### Prerequisites
+
+Install these first:
+
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) (LTS version)
+- [PostgreSQL](https://www.postgresql.org/download/) (remember the password you set for the `postgres` user)
+
+### 1. Download and install
+
+~~~
+git clone https://github.com/uhm-laf/lost-and-found.git
+cd lost-and-found
+npm install
+~~~
+
+### 2. Set up the database
+
+Copy `sample.env` to a new file called `.env` (on Windows PowerShell use `copy` instead of `cp`):
+
+~~~
+cp sample.env .env
+~~~
+
+Open `.env` and set `DATABASE_URL` to your local PostgreSQL, replacing `YOURPASSWORD` with your `postgres` password:
+
+~~~
+DATABASE_URL="postgresql://postgres:YOURPASSWORD@localhost:5432/lostandfound?schema=public"
+AUTH_SECRET=any-long-random-string
+AUTH_URL=http://localhost:3000
+~~~
+
+Then create the tables and load the sample data:
+
+~~~
+npx prisma migrate dev
+npm run seed
+~~~
+
+The `.env` file is ignored by Git. Never commit it.
+
+### 3. Run the app
+
+~~~
+npm run dev
+~~~
+
+Open [http://localhost:3000](http://localhost:3000). You can sign in with the default accounts listed in `config/settings.development.json` (password: `changeme`).
+
+To look at or edit the database directly, run `npx prisma studio`.
+
+### 4. Check your code
+
+Run ESLint:
+
+~~~
+npm run lint
+~~~
+
+Run the Playwright tests (the first time, run `npx playwright install` to download the browsers):
+
+~~~
+npm run playwright
+~~~
+
+GitHub Actions runs ESLint and the Playwright tests automatically on every push and pull request.
+
+### 5. Project structure
+
+| Path | What it holds |
+|---|---|
+| `src/app/` | One folder per page (`browse`, `report`, `items/[id]`, `dashboard`). Each page is `page.tsx`. |
+| `src/components/` | Shared components such as the Navbar and Footer. |
+| `src/lib/prisma.ts` | The database connection used by pages. |
+| `prisma/schema.prisma` | The database tables (`User`, `Item`). |
+| `tests/` | Playwright tests. |
+
+### 6. Making changes
+
+We follow Issue Driven Project Management:
+
+1. Pick an issue on the project board and note its number.
+2. Create a branch for it: `git checkout -b issue-NN`
+3. Make your changes, then run `npm run lint`.
+4. Bring in the latest work: `git checkout main`, `git pull`, `git checkout issue-NN`, `git merge main`
+5. Push and open a pull request with `Closes #NN` in the description.
+6. Merge once all checks pass.
+
+### 7. Deployment
+
+The app is deployed on [Vercel](https://vercel.com/). Every merge to `main` deploys automatically, and every pull request gets its own preview link. The production database URL and `AUTH_SECRET` are stored in the Vercel project's Environment Variables, not in the repository.
