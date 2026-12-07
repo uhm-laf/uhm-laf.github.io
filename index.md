@@ -68,3 +68,44 @@ Below are our initial hand-drawn mockups for the UH Mānoa Lost & Found applicat
 Our first milestone focuses on developing the landing page, creating mockups for the main application pages, and deploying the initial version of the application.
 
 Additional screenshots, deployment links, and project board information will be added as development continues.
+
+## Project Status
+
+[![CI](https://github.com/uhm-laf/lost-and-found/actions/workflows/ci.yml/badge.svg)](https://github.com/uhm-laf/lost-and-found/actions/workflows/ci.yml)
+
+- [Live App](https://lost-and-found-eight-flax.vercel.app)
+- [M1 Project Board](https://github.com/orgs/uhm-laf/projects/1)
+- [M2 Project Board](https://github.com/orgs/uhm-laf/projects/2)
+- [M3 Project Board](https://github.com/orgs/uhm-laf/projects/5)
+
+## User Guide
+
+### Landing Page
+
+The landing page introduces UH Manoa Lost & Found and lets users sign in or browse items.
+
+![Landing Page](images/landing.png)
+
+### Browse Items
+
+Users can see every lost and found post, search by keyword, and filter by type, category, and location. Clicking a card opens that item's details.
+
+![Browse Items](images/browse.png)
+
+### Report an Item
+
+Signed-in users can report something they lost or found. They choose Lost or Found, fill in the title, category, location, and description, and can upload photos.
+
+![Report an Item](images/report.png)
+
+### Item Details
+
+Shows everything about one item: photo, Lost/Found badge, location, when it was posted, and description. Clicking Contact Finder shows the poster's email so users can reach them.
+
+![Item Details](images/item-details.png)
+
+### Dashboard
+
+Signed-in users can see and manage their own posts and saved items.
+
+![Dashboard](images/dashboard.png)
