@@ -69,43 +69,98 @@ Our first milestone focuses on developing the landing page, creating mockups for
 
 Additional screenshots, deployment links, and project board information will be added as development continues.
 
-## Project Status
+## Developer Guide
 
-[![CI](https://github.com/uhm-laf/lost-and-found/actions/workflows/ci.yml/badge.svg)](https://github.com/uhm-laf/lost-and-found/actions/workflows/ci.yml)
+This section explains how to download, install, run, and modify UH Manoa Lost & Found.
 
-- [Live App](https://lost-and-found-eight-flax.vercel.app)
-- [M1 Project Board](https://github.com/orgs/uhm-laf/projects/1)
-- [M2 Project Board](https://github.com/orgs/uhm-laf/projects/2)
-- [M3 Project Board](https://github.com/orgs/uhm-laf/projects/5)
+### Prerequisites
 
-## User Guide
+Install these first:
 
-### Landing Page
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) (LTS version)
+- [PostgreSQL](https://www.postgresql.org/download/) (remember the password you set for the `postgres` user)
 
-The landing page introduces UH Manoa Lost & Found and lets users sign in or browse items.
+### 1. Download and install
 
-![Landing Page](images/landing.png)
+~~~
+git clone https://github.com/uhm-laf/lost-and-found.git
+cd lost-and-found
+npm install
+~~~
 
-### Browse Items
+### 2. Set up the database
 
-Users can see every lost and found post, search by keyword, and filter by type, category, and location. Clicking a card opens that item's details.
+Copy `sample.env` to a new file called `.env` (on Windows PowerShell use `copy` instead of `cp`):
 
-![Browse Items](images/browse.png)
+~~~
+cp sample.env .env
+~~~
 
-### Report an Item
+Open `.env` and set `DATABASE_URL` to your local PostgreSQL, replacing `YOURPASSWORD` with your `postgres` password:
 
-Signed-in users can report something they lost or found. They choose Lost or Found, fill in the title, category, location, and description, and can upload photos.
+~~~
+DATABASE_URL="postgresql://postgres:YOURPASSWORD@localhost:5432/lostandfound?schema=public"
+AUTH_SECRET=any-long-random-string
+AUTH_URL=http://localhost:3000
+~~~
 
-![Report an Item](images/report.png)
+Then create the tables and load the sample data:
 
-### Item Details
+~~~
+npx prisma migrate dev
+npm run seed
+~~~
 
-Shows everything about one item: photo, Lost/Found badge, location, when it was posted, and description. Clicking Contact Finder shows the poster's email so users can reach them.
+The `.env` file is ignored by Git. Never commit it.
 
-![Item Details](images/item-details.png)
+### 3. Run the app
 
-### Dashboard
+~~~
+npm run dev
+~~~
 
-Signed-in users can see and manage their own posts and saved items.
+Open [http://localhost:3000](http://localhost:3000). You can sign in with the default accounts listed in `config/settings.development.json` (password: `changeme`).
 
-![Dashboard](images/dashboard.png)
+To look at or edit the database directly, run `npx prisma studio`.
+
+### 4. Check your code
+
+Run ESLint:
+
+~~~
+npm run lint
+~~~
+
+Run the Playwright tests (the first time, run `npx playwright install` to download the browsers):
+
+~~~
+npm run playwright
+~~~
+
+GitHub Actions runs ESLint and the Playwright tests automatically on every push and pull request.
+
+### 5. Project structure
+
+| Path | What it holds |
+|---|---|
+| `src/app/` | One folder per page (`browse`, `report`, `items/[id]`, `dashboard`). Each page is `page.tsx`. |
+| `src/components/` | Shared components such as the Navbar and Footer. |
+| `src/lib/prisma.ts` | The database connection used by pages. |
+| `prisma/schema.prisma` | The database tables (`User`, `Item`). |
+| `tests/` | Playwright tests. |
+
+### 6. Making changes
+
+We follow Issue Driven Project Management:
+
+1. Pick an issue on the project board and note its number.
+2. Create a branch for it: `git checkout -b issue-NN`
+3. Make your changes, then run `npm run lint`.
+4. Bring in the latest work: `git checkout main`, `git pull`, `git checkout issue-NN`, `git merge main`
+5. Push and open a pull request with `Closes #NN` in the description.
+6. Merge once all checks pass.
+
+### 7. Deployment
+
+The app is deployed on [Vercel](https://vercel.com/). Every merge to `main` deploys automatically, and every pull request gets its own preview link. The production database URL and `AUTH_SECRET` are stored in the Vercel project's Environment Variables, not in the repository.
