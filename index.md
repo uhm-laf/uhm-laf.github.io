@@ -164,3 +164,44 @@ We follow Issue Driven Project Management:
 ### 7. Deployment
 
 The app is deployed on [Vercel](https://vercel.com/). Every merge to `main` deploys automatically, and every pull request gets its own preview link. The production database URL and `AUTH_SECRET` are stored in the Vercel project's Environment Variables, not in the repository.
+
+## Project Status
+
+[![CI](https://github.com/uhm-laf/lost-and-found/actions/workflows/ci.yml/badge.svg)](https://github.com/uhm-laf/lost-and-found/actions/workflows/ci.yml)
+
+- [Live App](https://lost-and-found-eight-flax.vercel.app)
+- [M1 Project Board](https://github.com/orgs/uhm-laf/projects/1)
+- [M2 Project Board](https://github.com/orgs/uhm-laf/projects/2)
+- [M3 Project Board](https://github.com/orgs/uhm-laf/projects/5)
+
+## User Guide
+
+### Landing Page
+
+The landing page introduces UH Manoa Lost & Found and explains how it works. From here, users can browse items, report an item, or log in.
+
+![Landing Page](images/landing.png)
+
+### Browse Items
+
+Users can see every lost and found post, search by keyword, and filter by type (Lost or Found), category, and location, or sort by newest or oldest. Clicking a card opens that item's details, and the heart button saves an item for later.
+
+![Browse Items](images/browse.png)
+
+### Report an Item
+
+Signed-in users can report something they lost or found. They choose "I Lost an Item" or "I Found an Item", then fill in the item title, category, last seen location, and description, and can upload up to 3 photos.
+
+![Report an Item](images/report.png)
+
+### Item Details
+
+Shows everything about one item: its photo, a Lost or Found badge, the location, when it was posted, and the description. Clicking Contact Finder shows the poster's email so users can reach them.
+
+![Item Details](images/item-details.png)
+
+### Dashboard
+
+Signed-in users have their own dashboard where they can see and manage their posts, view saved items, check notifications, and change settings.
+
+![Dashboard](images/dashboard.png)
