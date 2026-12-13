@@ -176,32 +176,52 @@ The app is deployed on [Vercel](https://vercel.com/). Every merge to `main` depl
 
 ## User Guide
 
-### Landing Page
+### Welcome Page
 
-The landing page introduces UH Manoa Lost & Found and explains how it works. From here, users can browse items, report an item, or log in.
+The site opens on a full-screen welcome page with the campus photo. "Enter the site" goes to the Home page, and "Browse Items" goes straight to the posts. The Welcome link in the navbar comes back here.
 
-![Landing Page](images/landing.png)
+![Welcome Page](images/welcome.png)
+
+### Home
+
+Home explains how the site works in three steps: find items, report items, and get notified. The laf. logo in the top left always comes back to this page.
+
+![Home](images/home.png)
 
 ### Browse Items
 
-Users can see every lost and found post, search by keyword, and filter by type (Lost or Found), category, and location, or sort by newest or oldest. Clicking a card opens that item's details, and the heart button saves an item for later.
+Every lost and found post shows as a green card with a LOST or FOUND header, a photo, where it was lost or found, and when. Posts with a reward show a gold reward plate. Users can search by keyword, filter by type, category, and location, and sort by newest, oldest, or highest reward. The heart button saves an item for later.
 
 ![Browse Items](images/browse.png)
 
-### Report an Item
+### Item Pop-up
 
-Signed-in users can report something they lost or found. They choose "I Lost an Item" or "I Found an Item", then fill in the item title, category, last seen location, and description, and can upload up to 3 photos.
+Clicking a post opens it in a pop-up that grows out of the card, so users never leave the page they were on. It shows the photos (with arrow buttons when there are several), the description, the spot on the campus map, and a Contact button that shows the poster's email. "Open full page" gives a link that can be shared.
 
-![Report an Item](images/report.png)
+![Item Pop-up](images/item-popup.png)
 
 ### Item Details
 
-Shows everything about one item: its photo, a Lost or Found badge, the location, when it was posted, and the description. Clicking Contact Finder shows the poster's email so users can reach them.
+The same details as the pop-up on their own page, for shared links.
 
 ![Item Details](images/item-details.png)
 
+### Report an Item
+
+The Report button in the bottom-right corner of every page slides out the report form without leaving the page. Signed-in users choose "I Lost an Item" or "I Found an Item", add a title, category, and description, and drop a pin on the campus map (or search for a building or parking zone). Lost items can offer an optional reward, paid in person. Up to 3 photos can be added, and they show as previews before posting.
+
+![Report an Item](images/report.png)
+
+### Sign In and Forgot Password
+
+Accounts use UH
+
+![Sign In](images/signin.png)
+
+![Forgot Password](images/forgot-password.png)
+
 ### Dashboard
 
-Signed-in users have their own dashboard where they can see and manage their posts, view saved items, check notifications, and change settings.
+Signed-in users have their own dashboard. My Posts shows their posts as the same green cards, marked Active or Resolved, with a button to remove a post. Saved Items, Notifications, and Settings each have their own tab.
 
 ![Dashboard](images/dashboard.png)
